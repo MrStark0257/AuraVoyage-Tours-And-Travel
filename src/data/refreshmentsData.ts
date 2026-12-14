@@ -1,6 +1,7 @@
 import { Refreshment } from '../types';
+import { CAFES } from './expansion/cafes';
 
-export const REFRESHMENTS_DATA: Refreshment[] = [
+const BASE_REFRESHMENTS: Refreshment[] = [
   {
     id: 'cafe-1',
     name: 'Café de Flore & Saint-Germain Artisan Bistro',
@@ -407,3 +408,5 @@ export const REFRESHMENTS_DATA: Refreshment[] = [
     tags: ['Waterfront Wisteria', 'Lake Como Views', 'Artisan Espresso', 'Bellagio Promenade'],
   },
 ];
+
+export const REFRESHMENTS_DATA: Refreshment[] = [...BASE_REFRESHMENTS, ...CAFES];

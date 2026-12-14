@@ -1,6 +1,8 @@
 import { Restaurant } from '../types';
+import { EATS_INDIA } from './expansion/eatsIndia';
+import { EATS_WORLD } from './expansion/eatsWorld';
 
-export const RESTAURANTS_DATA: Restaurant[] = [
+const BASE_RESTAURANTS: Restaurant[] = [
   {
     id: 'rest-1',
     name: 'Il San Pietro Cliffside Terrace',
@@ -1669,3 +1671,5 @@ export const RESTAURANTS_DATA: Restaurant[] = [
   },
 ];
 
+
+export const RESTAURANTS_DATA: Restaurant[] = [...BASE_RESTAURANTS, ...EATS_INDIA, ...EATS_WORLD];

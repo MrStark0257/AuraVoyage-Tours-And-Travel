@@ -60,7 +60,17 @@ export interface Hotel {
     | 'Backpacker Hostel'
     | 'Budget Guest House'
     | 'Village Homestay'
-    | 'Standard Tourist Lodge';
+    | 'Standard Tourist Lodge'
+    | 'Beach Resort'
+    | 'Eco Resort'
+    | 'Treehouse'
+    | 'Tented Camp'
+    | 'Houseboat'
+    | 'Overwater Villa'
+    | 'Safari Lodge'
+    | 'Ski Lodge'
+    | 'City Hotel'
+    | 'Ashram & Pilgrim Stay';
   amenities: string[];
   roomTypes: {
     name: string;
@@ -97,7 +107,22 @@ export interface Restaurant {
     | 'Beach Shack'
     | 'Heritage Tea Salon'
     | 'Desert Lounge'
-    | 'Courtyard Dining';
+    | 'Courtyard Dining'
+    | 'Street Food Stall'
+    | 'Highway Dhaba'
+    | 'Pure Veg Thali House'
+    | 'South Indian Tiffin Room'
+    | 'Biryani & Kebab House'
+    | 'Kashmiri Wazwan'
+    | 'Seafood Shack'
+    | 'Night Market'
+    | 'Noodle & Ramen Bar'
+    | 'Family Trattoria'
+    | 'Tapas Bar'
+    | 'Steakhouse & Grill'
+    | 'Vegan Cafe'
+    | 'Food Hall'
+    | 'Local Home Kitchen';
   signatureDishes: string[];
   openingHours: string;
   address: string;

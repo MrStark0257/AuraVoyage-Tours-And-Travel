@@ -4,9 +4,14 @@ import { HOTELS_DATA } from '../../data/hotelsData';
 import { HotelCard } from './HotelCard';
 import { HotelBookingModal } from './HotelBookingModal';
 import { useTravel } from '../../context/TravelContext';
+import { byFrequency } from '../../utils/byFrequency';
+import { matchesDestinationFilter } from '../../data/destinations';
 import { useShowMore } from '../../hooks/useShowMore';
 import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
+
+// Most common types first, so the filter row leads with what has the most stays.
+const PROPERTY_TYPES = ['All', ...byFrequency(HOTELS_DATA.map((h) => h.propertyType))];
 
 export const HotelList: React.FC = () => {
   const { searchQuery, selectedDestinationFilter, addToCart, setIsCartOpen } = useTravel();
@@ -16,15 +21,6 @@ export const HotelList: React.FC = () => {
   const [sortBy, setSortBy] = useState<'featured' | 'priceAsc' | 'priceDesc' | 'rating'>('featured');
   const [activeHotelModal, setActiveHotelModal] = useState<Hotel | null>(null);
 
-  const propertyTypes = [
-    'All',
-    'Luxury Resort',
-    'Boutique Hotel',
-    'Mountain Chalet',
-    'Heritage Palace',
-    'Budget Guest House',
-    'Backpacker Hostel',
-  ];
 
   const filteredHotels = useMemo(() => {
     return HOTELS_DATA.filter((hotel) => {
@@ -34,26 +30,11 @@ export const HotelList: React.FC = () => {
       if (selectedType !== 'All' && hotel.propertyType !== selectedType) {
         return false;
       }
-      if (
-        selectedDestinationFilter &&
-        selectedDestinationFilter !== 'All' &&
-        selectedDestinationFilter !== 'All Destinations'
-      ) {
-        const filterStr = selectedDestinationFilter.toLowerCase().trim();
-        const tokens = filterStr.split(/[\s,]+/).filter((t) => t.length > 2);
-        const matches =
-          hotel.destination.toLowerCase().includes(filterStr) ||
-          hotel.country.toLowerCase().includes(filterStr) ||
-          tokens.some(
-            (token) =>
-              hotel.destination.toLowerCase().includes(token) ||
-              hotel.country.toLowerCase().includes(token)
-          );
-        if (!matches) {
-          return false;
-        }
+      if (!matchesDestinationFilter(selectedDestinationFilter, hotel.destination, hotel.country)) {
+        return false;
       }
-      if (searchQuery.trim()) {
+      // A label picked from the destination dropdown is handled by matchesDestinationFilter above.
+      if (searchQuery.trim() && searchQuery !== selectedDestinationFilter) {
         const tokens = searchQuery.toLowerCase().trim().split(/[\s,]+/).filter((t) => t.length > 1);
         const searchableText = `${hotel.name} ${hotel.destination} ${hotel.country} ${hotel.propertyType} ${hotel.highlight}`.toLowerCase();
         const matches = tokens.some((t) => searchableText.includes(t));
@@ -161,13 +142,13 @@ export const HotelList: React.FC = () => {
         </div>
 
         {/* Property Type Filter */}
-        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-          <span className="text-xs text-slate-500 mr-1 font-semibold">Type:</span>
-          {propertyTypes.map((type) => (
+        <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0 sm:flex-wrap">
+          <span className="text-xs text-slate-500 mr-1 font-semibold shrink-0">Type:</span>
+          {PROPERTY_TYPES.map((type) => (
             <button
               key={type}
               onClick={() => setSelectedType(type)}
-              className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 selectedType === type
                   ? 'bg-slate-800 text-white'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'

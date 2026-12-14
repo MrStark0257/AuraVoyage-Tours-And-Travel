@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { REFRESHMENTS_DATA } from '../../data/refreshmentsData';
 import { RefreshmentCard } from './RefreshmentCard';
 import { useTravel } from '../../context/TravelContext';
+import { matchesDestinationFilter } from '../../data/destinations';
 import { useShowMore } from '../../hooks/useShowMore';
 import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
@@ -18,27 +19,12 @@ export const RefreshmentList: React.FC = () => {
       if (filterType === 'tea' && item.type !== 'Heritage Tea House') return false;
       if (filterType === 'lounges' && item.type !== 'Sunset Drinks Lounge' && item.type !== 'Smoothie & Juice Bar') return false;
 
-      if (
-        selectedDestinationFilter &&
-        selectedDestinationFilter !== 'All' &&
-        selectedDestinationFilter !== 'All Destinations'
-      ) {
-        const filterStr = selectedDestinationFilter.toLowerCase().trim();
-        const tokens = filterStr.split(/[\s,]+/).filter((t) => t.length > 2);
-        const matches =
-          item.destination.toLowerCase().includes(filterStr) ||
-          item.country.toLowerCase().includes(filterStr) ||
-          tokens.some(
-            (token) =>
-              item.destination.toLowerCase().includes(token) ||
-              item.country.toLowerCase().includes(token)
-          );
-        if (!matches) {
-          return false;
-        }
+      if (!matchesDestinationFilter(selectedDestinationFilter, item.destination, item.country)) {
+        return false;
       }
 
-      if (searchQuery.trim()) {
+      // A label picked from the destination dropdown is handled by matchesDestinationFilter above.
+      if (searchQuery.trim() && searchQuery !== selectedDestinationFilter) {
         const q = searchQuery.toLowerCase();
         const matchesName = item.name.toLowerCase().includes(q);
         const matchesDest = item.destination.toLowerCase().includes(q);

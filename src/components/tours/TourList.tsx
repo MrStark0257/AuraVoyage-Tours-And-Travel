@@ -4,6 +4,7 @@ import { TOURS_DATA } from '../../data/toursData';
 import { TourCard } from './TourCard';
 import { TourDetailModal } from './TourDetailModal';
 import { useTravel } from '../../context/TravelContext';
+import { matchesDestinationFilter } from '../../data/destinations';
 import { useShowMore } from '../../hooks/useShowMore';
 import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
@@ -34,24 +35,8 @@ export const TourList: React.FC = () => {
       if (selectedRegion !== 'All' && tour.region !== selectedRegion) {
         return false;
       }
-      if (
-        selectedDestinationFilter &&
-        selectedDestinationFilter !== 'All' &&
-        selectedDestinationFilter !== 'All Destinations'
-      ) {
-        const filterStr = selectedDestinationFilter.toLowerCase().trim();
-        const tokens = filterStr.split(/[\s,]+/).filter((t) => t.length > 2);
-        const matches =
-          tour.destination.toLowerCase().includes(filterStr) ||
-          tour.country.toLowerCase().includes(filterStr) ||
-          tokens.some(
-            (token) =>
-              tour.destination.toLowerCase().includes(token) ||
-              tour.country.toLowerCase().includes(token)
-          );
-        if (!matches) {
-          return false;
-        }
+      if (!matchesDestinationFilter(selectedDestinationFilter, tour.destination, tour.country)) {
+        return false;
       }
       if (selectedDurationFilter && selectedDurationFilter !== 'All') {
         if (selectedDurationFilter === 'month' && tour.durationDays < 25) return false;
@@ -84,7 +69,8 @@ export const TourList: React.FC = () => {
           if (!hasDate) return false;
         }
       }
-      if (searchQuery.trim()) {
+      // A label picked from the destination dropdown is handled by matchesDestinationFilter above.
+      if (searchQuery.trim() && searchQuery !== selectedDestinationFilter) {
         const tokens = searchQuery.toLowerCase().trim().split(/[\s,]+/).filter((t) => t.length > 1);
         const searchableText = `${tour.title} ${tour.destination} ${tour.country} ${tour.overview} ${tour.theme} ${tour.tagline}`.toLowerCase();
         const matches = tokens.some((t) => searchableText.includes(t));

@@ -4,9 +4,14 @@ import { RESTAURANTS_DATA } from '../../data/restaurantsData';
 import { RestaurantCard } from './RestaurantCard';
 import { TableReserveModal } from './TableReserveModal';
 import { useTravel } from '../../context/TravelContext';
+import { byFrequency } from '../../utils/byFrequency';
+import { matchesDestinationFilter } from '../../data/destinations';
 import { useShowMore } from '../../hooks/useShowMore';
 import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
+
+// Most common styles first, so the filter row leads with what has the most places.
+const AMBIENCES = ['All', ...byFrequency(RESTAURANTS_DATA.map((r) => r.ambience))];
 
 export const RestaurantList: React.FC = () => {
   const { searchQuery, selectedDestinationFilter, addToCart, setIsCartOpen } = useTravel();
@@ -15,46 +20,17 @@ export const RestaurantList: React.FC = () => {
   const [sortBy, setSortBy] = useState<'featured' | 'rating' | 'priceAsc' | 'priceDesc'>('featured');
   const [activeRestaurantModal, setActiveRestaurantModal] = useState<Restaurant | null>(null);
 
-  const ambiences = [
-    'All',
-    'Mountain Cafe',
-    'Riverside Cafe',
-    'Beach Shack',
-    'Heritage Tea Salon',
-    'Courtyard Dining',
-    'Desert Lounge',
-    'Rooftop Lounge',
-    'Oceanfront Sunset',
-    'Michelin Fine Dining',
-    'Historic Bistro',
-    'Garden Terrace',
-  ];
 
   const filteredRestaurants = useMemo(() => {
     return RESTAURANTS_DATA.filter((rest) => {
       if (selectedAmbience !== 'All' && rest.ambience !== selectedAmbience) {
         return false;
       }
-      if (
-        selectedDestinationFilter &&
-        selectedDestinationFilter !== 'All' &&
-        selectedDestinationFilter !== 'All Destinations'
-      ) {
-        const filterStr = selectedDestinationFilter.toLowerCase().trim();
-        const tokens = filterStr.split(/[\s,]+/).filter((t) => t.length > 2);
-        const matches =
-          rest.destination.toLowerCase().includes(filterStr) ||
-          rest.country.toLowerCase().includes(filterStr) ||
-          tokens.some(
-            (token) =>
-              rest.destination.toLowerCase().includes(token) ||
-              rest.country.toLowerCase().includes(token)
-          );
-        if (!matches) {
-          return false;
-        }
+      if (!matchesDestinationFilter(selectedDestinationFilter, rest.destination, rest.country)) {
+        return false;
       }
-      if (searchQuery.trim()) {
+      // A label picked from the destination dropdown is handled by matchesDestinationFilter above.
+      if (searchQuery.trim() && searchQuery !== selectedDestinationFilter) {
         const q = searchQuery.toLowerCase();
         const matchesName = rest.name.toLowerCase().includes(q);
         const matchesDest = rest.destination.toLowerCase().includes(q);
@@ -136,13 +112,13 @@ export const RestaurantList: React.FC = () => {
       </div>
 
       {/* Ambience Filter Chips */}
-      <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-6 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-        <span className="text-xs text-slate-500 mr-1 font-medium">Ambience:</span>
-        {ambiences.map((ambience) => (
+      <div className="flex items-center gap-1 sm:gap-1.5 mb-6 bg-slate-50 p-2.5 rounded-xl border border-slate-200 overflow-x-auto no-scrollbar sm:flex-wrap">
+        <span className="text-xs text-slate-500 mr-1 font-medium shrink-0">Style:</span>
+        {AMBIENCES.map((ambience) => (
           <button
             key={ambience}
             onClick={() => setSelectedAmbience(ambience)}
-            className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
               selectedAmbience === ambience
                 ? 'bg-slate-900 text-white'
                 : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'

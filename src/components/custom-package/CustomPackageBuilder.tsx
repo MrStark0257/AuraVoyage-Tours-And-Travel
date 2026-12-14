@@ -261,6 +261,55 @@ const EXTENDED_DESTINATIONS: DestinationChoice[] = [
     country: 'India',
     region: 'India',
   },
+  {
+    id: 'amritsar',
+    name: 'Amritsar Golden Temple & Wagah Border',
+    city: 'Amritsar',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'delhi',
+    name: 'Delhi Mughal Monuments & Chandni Chowk',
+    city: 'Delhi',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'kutch',
+    name: 'Rann of Kutch White Desert',
+    city: 'Kutch',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'hampi',
+    name: 'Hampi Vijayanagara Ruins',
+    city: 'Hampi',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'mumbai',
+    name: 'Mumbai Gateway of India & Marine Drive',
+    city: 'Mumbai',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'puducherry',
+    name: 'Puducherry French Quarter & Auroville',
+    city: 'Puducherry',
+    country: 'India',
+    region: 'India',
+  },
+  {
+    id: 'kolkata',
+    name: 'Kolkata Victoria Memorial & Park Street',
+    city: 'Kolkata',
+    country: 'India',
+    region: 'India',
+  },
 
   // --- Europe & Mediterranean ---
   {
@@ -361,6 +410,20 @@ const EXTENDED_DESTINATIONS: DestinationChoice[] = [
     country: 'Czech Republic',
     region: 'Europe',
   },
+  {
+    id: 'lake-como',
+    name: 'Lake Como Villas & Bellagio',
+    city: 'Lake Como',
+    country: 'Italy',
+    region: 'Europe',
+  },
+  {
+    id: 'lisbon',
+    name: 'Lisbon, Sintra & Porto',
+    city: 'Lisbon, Porto',
+    country: 'Portugal',
+    region: 'Europe',
+  },
 
   // --- Asia & Middle East ---
   {
@@ -454,6 +517,27 @@ const EXTENDED_DESTINATIONS: DestinationChoice[] = [
     country: 'Qatar',
     region: 'Asia',
   },
+  {
+    id: 'sri-lanka',
+    name: 'Sri Lanka Sigiriya, Ella & Galle',
+    city: 'Sri Lanka',
+    country: 'Sri Lanka',
+    region: 'Asia',
+  },
+  {
+    id: 'nepal',
+    name: 'Kathmandu Valley & Pokhara Lakes',
+    city: 'Kathmandu, Pokhara',
+    country: 'Nepal',
+    region: 'Asia',
+  },
+  {
+    id: 'bhutan',
+    name: 'Bhutan Paro Valley & Thimphu',
+    city: 'Paro, Thimphu',
+    country: 'Bhutan',
+    region: 'Asia',
+  },
 
   // --- Americas, Africa & Oceania ---
   {
@@ -526,6 +610,20 @@ const EXTENDED_DESTINATIONS: DestinationChoice[] = [
     country: 'New Zealand',
     region: 'Americas, Africa & Oceania',
   },
+  {
+    id: 'masai-mara',
+    name: 'Masai Mara Great Migration',
+    city: 'Masai Mara',
+    country: 'Kenya',
+    region: 'Americas, Africa & Oceania',
+  },
+  {
+    id: 'mauritius',
+    name: 'Mauritius Lagoons & Le Morne',
+    city: 'Mauritius',
+    country: 'Mauritius',
+    region: 'Americas, Africa & Oceania',
+  },
 
   // --- 1-Month Grand Expeditions ---
   {
@@ -541,6 +639,14 @@ const EXTENDED_DESTINATIONS: DestinationChoice[] = [
     name: 'Grand European 28-Day Splendor',
     city: 'Swiss Alps, Paris, Venice, Amalfi',
     country: 'Switzerland',
+    region: '1-Month Expeditions',
+    isOneMonth: true,
+  },
+  {
+    id: 'month-asia',
+    name: 'Pan-Asian 30-Day Grand Expedition',
+    city: 'Tokyo, Kyoto, Bangkok, Bali, Singapore',
+    country: 'Japan',
     region: '1-Month Expeditions',
     isOneMonth: true,
   },

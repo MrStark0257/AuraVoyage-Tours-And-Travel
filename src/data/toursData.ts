@@ -1,6 +1,7 @@
 import { TourPackage } from '../types';
+import { TOURS } from './expansion/tours';
 
-export const TOURS_DATA: TourPackage[] = [
+const BASE_TOURS: TourPackage[] = [
   // --- ASIA ---
   {
     id: 'tour-1',
@@ -1624,3 +1625,5 @@ export const TOURS_DATA: TourPackage[] = [
   },
 ];
 
+
+export const TOURS_DATA: TourPackage[] = [...BASE_TOURS, ...TOURS];

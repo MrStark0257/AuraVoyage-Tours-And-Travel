@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTravel } from '../context/TravelContext';
 import { CategoryType } from '../types';
+import { DESTINATION_GROUPS } from '../data/destinations';
 import {
   Search,
   MapPin,
@@ -33,99 +34,6 @@ export const Hero: React.FC = () => {
 
   const [localSearch, setLocalSearch] = useState(searchQuery);
 
-  const destinationGroups = [
-    {
-      group: 'India — Mountains & North',
-      items: [
-        'Kullu Manali & Solang Valley, Himachal Pradesh',
-        'Shimla & Kufri Pines, Himachal Pradesh',
-        'Dharamshala & McLeodganj, Himachal Pradesh',
-        'Spiti Valley & Chandratal Lake, Himachal Pradesh',
-        'Kasol & Parvati Valley, Himachal Pradesh',
-        'Kashmir Paradise, Gulmarg & Pahalgam',
-        'Leh Ladakh & Pangong Tso Odyssey',
-        'Rishikesh & Haridwar Ganga Aarti, Uttarakhand',
-        'Nainital & Kumaon Lake District, Uttarakhand',
-        'Jim Corbett Tiger Reserve, Uttarakhand',
-      ],
-    },
-    {
-      group: 'India — South, West, East & Heritage',
-      items: [
-        'Kerala Backwaters, Munnar & Alleppey',
-        'Goa Coastal Beaches & Portuguese Heritage',
-        'Rajasthan Forts, Udaipur & Jaipur Palaces',
-        'Jaisalmer Thar Desert Dunes & Jodhpur Blue City',
-        'Varanasi Ancient Ghats & Sacred Ganga',
-        'Darjeeling Himalayan Sunrise & Gangtok Monasteries',
-        'Shillong & Cherrapunji Living Root Bridges',
-        'Coorg Coffee Estates & Wayanad Rainforests',
-        'Gokarna Om Beach & Kodaikanal Hills',
-        'Andaman & Nicobar Islands Tropical Atolls',
-        'Ooty & Nilgiri Hills, Tamil Nadu',
-        'Agra Taj Mahal & Golden Triangle',
-      ],
-    },
-    {
-      group: 'Europe & Mediterranean',
-      items: [
-        'Swiss Alps, Interlaken & Jungfrau, Switzerland',
-        'Zermatt & Matterhorn, Switzerland',
-        'Paris & French Riviera, France',
-        'Rome & Colosseum, Italy',
-        'Florence & Tuscan Hills, Italy',
-        'Venice & Venetian Canals, Italy',
-        'Amalfi Coast & Positano, Italy',
-        'Santorini & Cycladic Caldera, Greece',
-        'Reykjavík & Blue Lagoon, Iceland',
-        'London, Stonehenge & Scottish Highlands, UK',
-        'Edinburgh Castle & Royal Mile, Scotland',
-        'Barcelona Sagrada Familia & Madrid, Spain',
-        'Amsterdam Canals & Windmills, Netherlands',
-        'Prague Charles Bridge & Historic Castle, Czechia',
-      ],
-    },
-    {
-      group: 'Asia & Middle East',
-      items: [
-        'Tokyo & Mount Fuji, Japan',
-        'Kyoto Arashiyama & Osaka, Japan',
-        'Phuket & Andaman Islands, Thailand',
-        'Bangkok Grand Palaces, Thailand',
-        'Ubud & Bali Tropical Sanctuary, Indonesia',
-        'Dubai Palm Jumeirah & Desert Dunes, UAE',
-        'Abu Dhabi & Sheikh Zayed Grand Mosque, UAE',
-        'Maldives Private Island Atolls',
-        'Singapore Marina Bay & Sentosa Island',
-        'Cappadocia Hot Air Balloons & Istanbul, Turkey',
-        'Hanoi & Ha Long Bay Emerald Waters, Vietnam',
-        'Seoul Gangnam & Historic Palaces, South Korea',
-      ],
-    },
-    {
-      group: 'Africa, Americas & Oceania',
-      items: [
-        'Serengeti National Park Big 5 Safari, Tanzania',
-        'Cape Town & Garden Route, South Africa',
-        'Cairo & Pyramids of Giza, Egypt',
-        'Marrakech Medina & Sahara Dunes, Morocco',
-        'New York City & Manhattan, USA',
-        'California & Los Angeles Pacific Coast, USA',
-        'Machu Picchu & Cusco Incan Trail, Peru',
-        'Rio de Janeiro & Copacabana, Brazil',
-        'Queenstown & Milford Sound, New Zealand',
-        'Sydney Harbour & Great Barrier Reef, Australia',
-      ],
-    },
-    {
-      group: '1-Month Grand Expeditions',
-      items: [
-        'Incredible India 30-Day Grand Odyssey',
-        'Grand European 28-Day Splendor',
-        'Pan-Asian 30-Day Silk & Island Journey',
-      ],
-    },
-  ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -244,11 +152,11 @@ export const Hero: React.FC = () => {
                 className="mt-1 w-full bg-transparent text-[11px] text-slate-500 font-medium outline-none cursor-pointer border-t border-slate-200/60 pt-1"
               >
                 <option value="All">Or choose from list (Worldwide)</option>
-                {destinationGroups.map((grp) => (
+                {DESTINATION_GROUPS.map((grp) => (
                   <optgroup key={grp.group} label={grp.group}>
                     {grp.items.map((dest) => (
-                      <option key={dest} value={dest}>
-                        {dest}
+                      <option key={dest.label} value={dest.label}>
+                        {dest.label}
                       </option>
                     ))}
                   </optgroup>

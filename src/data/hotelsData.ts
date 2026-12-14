@@ -1,6 +1,8 @@
 import { Hotel } from '../types';
+import { STAYS_INDIA } from './expansion/staysIndia';
+import { STAYS_WORLD } from './expansion/staysWorld';
 
-export const HOTELS_DATA: Hotel[] = [
+const BASE_HOTELS: Hotel[] = [
   {
     id: 'hotel-1',
     name: 'Four Seasons Resort Bali at Sayan',
@@ -3031,3 +3033,5 @@ export const HOTELS_DATA: Hotel[] = [
 ];
 
 
+
+export const HOTELS_DATA: Hotel[] = [...BASE_HOTELS, ...STAYS_INDIA, ...STAYS_WORLD];
