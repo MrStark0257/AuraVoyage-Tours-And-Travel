@@ -18,10 +18,13 @@ interface CheckoutModalProps {
   onClose: () => void;
 }
 
-export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
-  const { cart, currency, addBooking, addToast, setIsMyBookingsOpen } = useTravel();
+// Only mount the content while open, so its hooks always run in the same order
+// and each checkout starts with fresh form state.
+export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) =>
+  isOpen ? <CheckoutModalContent onClose={onClose} /> : null;
 
-  if (!isOpen) return null;
+const CheckoutModalContent: React.FC<Omit<CheckoutModalProps, 'isOpen'>> = ({ onClose }) => {
+  const { cart, currency, addBooking, addToast, setIsMyBookingsOpen } = useTravel();
 
   const [fullName, setFullName] = useState('Alexander Wright');
   const [email, setEmail] = useState('alexander.wright@example.com');
@@ -111,8 +114,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center anim-overlay p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl anim-dialog overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
         {/* Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2">

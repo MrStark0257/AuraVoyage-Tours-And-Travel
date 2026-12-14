@@ -95,7 +95,7 @@ export const Navbar: React.FC = () => {
         {/* Brand Logo */}
         <div
           onClick={() => handleNavClick('all')}
-          className="flex items-center gap-2 cursor-pointer group select-none py-1"
+          className="flex items-center gap-2 cursor-pointer group select-none py-1 min-w-0"
         >
           <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white transition-colors group-hover:bg-slate-800 shrink-0">
             <Compass className="w-4 h-4" />
@@ -133,9 +133,9 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Action Buttons: Currency Selector, Wishlist, Bookings, Cart, Mobile Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Main Navbar Currency Switcher */}
-          <div className="relative" ref={currencyMenuRef}>
+          <div className="relative hidden sm:block" ref={currencyMenuRef}>
             <button
               onClick={() => setIsCurrencyDropdownOpen(!isCurrencyDropdownOpen)}
               className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-xs transition-colors"
@@ -149,7 +149,7 @@ export const Navbar: React.FC = () => {
             </button>
 
             {isCurrencyDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-36 bg-white border border-slate-200 rounded-xl shadow-xl py-1 z-50 text-slate-800 animate-in fade-in slide-in-from-top-1">
+              <div className="absolute right-0 mt-2 w-36 bg-white border border-slate-200 rounded-xl shadow-xl py-1 z-50 text-slate-800 anim-dropdown">
                 <div className="px-3 py-1 text-[10px] uppercase font-bold tracking-wider text-slate-400 border-b border-slate-100 mb-1">
                   Currency Setting
                 </div>
@@ -189,7 +189,7 @@ export const Navbar: React.FC = () => {
           {/* Bookings Button */}
           <button
             onClick={() => setIsMyBookingsOpen(true)}
-            className="relative p-2 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 transition-colors"
+            className="relative hidden sm:inline-flex p-2 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 transition-colors"
             aria-label="My Bookings"
             title="My Booked Reservations"
           >
@@ -232,13 +232,13 @@ export const Navbar: React.FC = () => {
         <>
           {/* Backdrop blur overlay */}
           <div
-            className="fixed inset-0 top-16 sm:top-18 bg-slate-950/40 backdrop-blur-xs z-40 lg:hidden"
+            className="absolute inset-x-0 top-full h-[100dvh] anim-overlay bg-slate-950/40 backdrop-blur-xs z-40 lg:hidden"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Drawer Menu Container */}
-          <div className="absolute top-full left-0 right-0 z-50 lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto animate-in slide-in-from-top-2">
+          <div className="absolute top-full left-0 right-0 z-50 lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto anim-dropdown">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeCategory === item.category;
@@ -284,12 +284,12 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Mobile Currency Bar */}
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 px-1 mt-2">
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1 mt-2">
               <span className="font-semibold flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-slate-500" />
                 Currency:
               </span>
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center gap-1">
                 {(Object.keys(CURRENCY_RATES) as Currency[]).map((curr) => (
                   <button
                     key={curr}

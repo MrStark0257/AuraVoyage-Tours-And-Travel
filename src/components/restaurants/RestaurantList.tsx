@@ -4,6 +4,8 @@ import { RESTAURANTS_DATA } from '../../data/restaurantsData';
 import { RestaurantCard } from './RestaurantCard';
 import { TableReserveModal } from './TableReserveModal';
 import { useTravel } from '../../context/TravelContext';
+import { useShowMore } from '../../hooks/useShowMore';
+import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
 
 export const RestaurantList: React.FC = () => {
@@ -97,11 +99,14 @@ export const RestaurantList: React.FC = () => {
     setIsCartOpen(true);
   };
 
+  const PAGE_SIZE = 6;
+  const { visible, remaining, showMore } = useShowMore(filteredRestaurants, PAGE_SIZE);
+
   return (
     <section id="restaurants" className="container mx-auto px-4 lg:px-8 py-8 sm:py-10 border-t border-slate-200 scroll-mt-28">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3">
-        <div>
+        <div data-reveal>
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
             Gastronomy
           </span>
@@ -150,15 +155,18 @@ export const RestaurantList: React.FC = () => {
 
       {/* Grid */}
       {filteredRestaurants.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {filteredRestaurants.map((restaurant) => (
-            <RestaurantCard
-              key={restaurant.id}
-              restaurant={restaurant}
-              onOpenReserve={(selected) => setActiveRestaurantModal(selected)}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {visible.map((restaurant) => (
+              <RestaurantCard
+                key={restaurant.id}
+                restaurant={restaurant}
+                onOpenReserve={(selected) => setActiveRestaurantModal(selected)}
+              />
+            ))}
+          </div>
+          <ShowMoreButton remaining={remaining} pageSize={PAGE_SIZE} noun="restaurants" onClick={showMore} />
+        </>
       ) : (
         <div className="text-center py-10 bg-white rounded-xl border border-slate-200 p-5 max-w-md mx-auto">
           <h3 className="text-sm font-semibold text-slate-800 mb-1">No restaurants found</h3>

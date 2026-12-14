@@ -27,14 +27,17 @@ interface TableReserveModalProps {
   ) => void;
 }
 
-export const TableReserveModal: React.FC<TableReserveModalProps> = ({
+// Only mount the content while open, so its hooks always run in the same order
+// and each opened item starts with fresh form state.
+export const TableReserveModal: React.FC<TableReserveModalProps> = ({ restaurant, ...rest }) =>
+  restaurant ? <TableReserveModalContent key={restaurant.id} restaurant={restaurant} {...rest} /> : null;
+
+const TableReserveModalContent: React.FC<Omit<TableReserveModalProps, 'restaurant'> & { restaurant: Restaurant }> = ({
   restaurant,
   onClose,
   onConfirmReservation,
 }) => {
   const { currency } = useTravel();
-
-  if (!restaurant) return null;
 
   const [date, setDate] = useState('2026-11-20');
   const [selectedSlot, setSelectedSlot] = useState(
@@ -67,8 +70,8 @@ export const TableReserveModal: React.FC<TableReserveModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center anim-overlay p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl anim-dialog overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
         {/* Modal Top Banner */}
         <div className="relative h-40 sm:h-48 w-full shrink-0 overflow-hidden bg-slate-900">
           <img

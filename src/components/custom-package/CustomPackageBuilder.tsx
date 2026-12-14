@@ -796,7 +796,7 @@ export const CustomPackageBuilder: React.FC = () => {
   return (
     <section id="builder" className="container mx-auto px-4 lg:px-8 py-8 sm:py-12 border-t border-slate-200 scroll-mt-28">
       {/* Heading */}
-      <div className="text-left md:text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+      <div data-reveal className="text-left md:text-center max-w-3xl mx-auto mb-6 sm:mb-10">
         <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block mb-1">
           Custom Package Studio
         </span>
@@ -1510,7 +1510,7 @@ export const CustomPackageBuilder: React.FC = () => {
 
       {/* Mobile Sticky Quick Tally Bar (< lg only when activeCategory === 'builder') */}
       {activeCategory === 'builder' && (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-3 z-30 shadow-2xl flex items-center justify-between gap-3 animate-in slide-in-from-bottom-2">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-3 z-30 shadow-2xl flex items-center justify-between gap-3 anim-hero">
           <div className="min-w-0">
             <span className="text-[10px] uppercase font-bold text-slate-400 block truncate">
               {daysCount}D/{nightsCount}N • {activeDestinationTitle}

@@ -23,14 +23,17 @@ interface TourDetailModalProps {
   onBookNow: (tour: TourPackage, date: string, travelers: number) => void;
 }
 
-export const TourDetailModal: React.FC<TourDetailModalProps> = ({
+// Only mount the content while open, so its hooks always run in the same order
+// and each opened item starts with fresh form state.
+export const TourDetailModal: React.FC<TourDetailModalProps> = ({ tour, ...rest }) =>
+  tour ? <TourDetailModalContent key={tour.id} tour={tour} {...rest} /> : null;
+
+const TourDetailModalContent: React.FC<Omit<TourDetailModalProps, 'tour'> & { tour: TourPackage }> = ({
   tour,
   onClose,
   onBookNow,
 }) => {
   const { currency, isInWishlist, toggleWishlist } = useTravel();
-
-  if (!tour) return null;
 
   const [selectedDate, setSelectedDate] = useState(tour.startDates[0] || '2026-11-20');
   const [travelersCount, setTravelersCount] = useState(2);
@@ -44,8 +47,8 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center anim-overlay p-2.5 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl anim-dialog overflow-hidden my-auto max-h-[92vh] flex flex-col border border-slate-200">
         {/* Modal Header */}
         <div className="relative h-44 sm:h-64 w-full shrink-0 overflow-hidden bg-slate-900">
           <img

@@ -35,8 +35,8 @@ export const CafeDetailModal: React.FC<CafeDetailModalProps> = ({
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 my-auto max-h-[92vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center anim-overlay p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl anim-dialog overflow-hidden border border-slate-200 my-auto max-h-[92vh] flex flex-col">
         {/* Header Image */}
         <div className="relative h-44 sm:h-64 w-full shrink-0 bg-slate-900 overflow-hidden">
           <img

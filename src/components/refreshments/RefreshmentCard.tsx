@@ -26,7 +26,8 @@ export const RefreshmentCard: React.FC<RefreshmentCardProps> = ({ item }) => {
     <>
       <div
         onClick={() => setIsModalOpen(true)}
-        className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-slate-300 transition-colors flex flex-col justify-between cursor-pointer"
+        data-reveal
+        className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-slate-300 card-lift flex flex-col justify-between cursor-pointer"
       >
         <div>
           {/* Image Container */}
@@ -34,7 +35,7 @@ export const RefreshmentCard: React.FC<RefreshmentCardProps> = ({ item }) => {
             <img
               src={item.featuredImage}
               alt={item.name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-black/10" />

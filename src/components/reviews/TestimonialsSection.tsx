@@ -11,7 +11,7 @@ export const TestimonialsSection: React.FC = () => {
     <section className="bg-slate-950 text-white py-14 border-t border-slate-900">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
+          <div data-reveal>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
               Testimonials
             </span>
@@ -49,6 +49,7 @@ export const TestimonialsSection: React.FC = () => {
           {reviews.map((rev) => (
             <div
               key={rev.id}
+              data-reveal
               className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 flex flex-col justify-between"
             >
               <div>

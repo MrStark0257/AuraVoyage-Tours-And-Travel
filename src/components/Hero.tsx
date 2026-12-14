@@ -149,30 +149,30 @@ export const Hero: React.FC = () => {
         <img
           src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85"
           alt="Luxury travel destinations worldwide"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover anim-hero-bg"
         />
         <div className="absolute inset-0 bg-slate-950/70" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 md:pt-24 md:pb-28 flex flex-col items-center text-center">
         {/* Minimalist Subhead Tag */}
-        <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-white/90 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium tracking-wide mb-4 sm:mb-6">
+        <div className="anim-hero inline-flex items-center gap-1.5 sm:gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-white/90 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium tracking-wide mb-4 sm:mb-6">
           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           <span>India & Worldwide Curated Expeditions • 1★ to 5★ Stays & Scenic Cafes</span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.2] max-w-4xl mb-3 sm:mb-4">
+        <h1 className="anim-hero anim-delay-1 text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.2] max-w-4xl mb-3 sm:mb-4">
           Travel Beyond the Ordinary
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="text-xs sm:text-base md:text-lg text-slate-200/90 max-w-2xl leading-relaxed mb-6 sm:mb-8 font-normal">
+        <p className="anim-hero anim-delay-2 text-xs sm:text-base md:text-lg text-slate-200/90 max-w-2xl leading-relaxed mb-6 sm:mb-8 font-normal">
           From the pine peaks of Kullu Manali & Kerala backwaters to the Swiss Alps and Parisian palaces. Filter by destination, trip duration, or month.
         </p>
 
         {/* Unified Search & Booking Bar */}
-        <div className="w-full max-w-4xl bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-slate-200">
+        <div className="anim-hero anim-delay-3 w-full max-w-4xl bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-slate-200">
           {/* Category Tabs */}
           <div className="flex items-center gap-1 overflow-x-auto pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-slate-100 no-scrollbar">
             {tabs.map((tab) => {
@@ -317,7 +317,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Trust Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-8 sm:mt-10 w-full max-w-3xl text-left border-t border-white/10 pt-5 sm:pt-6">
+        <div className="anim-hero anim-delay-4 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-8 sm:mt-10 w-full max-w-3xl text-left border-t border-white/10 pt-5 sm:pt-6">
           <div className="flex items-center gap-2 sm:gap-2.5">
             <ShieldCheck className="w-4 h-4 text-slate-300 shrink-0" />
             <div>

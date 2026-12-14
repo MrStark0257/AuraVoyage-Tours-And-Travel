@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TravelProvider, useTravel } from './context/TravelContext';
+import { TravelProvider } from './context/TravelContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CategoryPills } from './components/CategoryPills';
@@ -15,9 +15,10 @@ import { WishlistDrawer } from './components/cart/WishlistDrawer';
 import { CheckoutModal } from './components/cart/CheckoutModal';
 import { MyBookingsModal } from './components/bookings/MyBookingsModal';
 import { Toast } from './components/common/Toast';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 const MainContent: React.FC = () => {
-  const { activeCategory } = useTravel();
+  useScrollReveal();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
   return (

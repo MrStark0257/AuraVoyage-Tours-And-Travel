@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { REFRESHMENTS_DATA } from '../../data/refreshmentsData';
 import { RefreshmentCard } from './RefreshmentCard';
 import { useTravel } from '../../context/TravelContext';
+import { useShowMore } from '../../hooks/useShowMore';
+import { ShowMoreButton } from '../common/ShowMoreButton';
 import { SlidersHorizontal } from 'lucide-react';
 
 export const RefreshmentList: React.FC = () => {
@@ -54,11 +56,14 @@ export const RefreshmentList: React.FC = () => {
     });
   }, [filterType, selectedDestinationFilter, searchQuery, sortBy]);
 
+  const PAGE_SIZE = 8;
+  const { visible, remaining, showMore } = useShowMore(filteredItems, PAGE_SIZE);
+
   return (
     <section id="refreshments" className="container mx-auto px-4 lg:px-8 py-8 sm:py-10 border-t border-slate-200 scroll-mt-28">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3">
-        <div>
+        <div data-reveal>
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
             Packs & Pit Stops
           </span>
@@ -146,11 +151,14 @@ export const RefreshmentList: React.FC = () => {
 
       {/* Grid */}
       {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {filteredItems.map((item) => (
-            <RefreshmentCard key={item.id} item={item} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {visible.map((item) => (
+              <RefreshmentCard key={item.id} item={item} />
+            ))}
+          </div>
+          <ShowMoreButton remaining={remaining} pageSize={PAGE_SIZE} noun="spots" onClick={showMore} />
+        </>
       ) : (
         <div className="text-center py-10 bg-white rounded-xl border border-slate-200 p-5 max-w-md mx-auto">
           <h3 className="text-sm font-semibold text-slate-800 mb-1">No refreshments match</h3>

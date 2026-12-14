@@ -29,14 +29,15 @@ export const HotelCard: React.FC<HotelCardProps> = ({ hotel, onOpenBooking }) =>
   return (
     <div
       onClick={() => onOpenBooking(hotel)}
-      className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-slate-300 transition-colors flex flex-col cursor-pointer"
+      data-reveal
+      className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-slate-300 card-lift flex flex-col cursor-pointer"
     >
       {/* Top Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img
           src={hotel.galleryImages[imageIndex] || hotel.featuredImage}
           alt={hotel.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-black/10" />
