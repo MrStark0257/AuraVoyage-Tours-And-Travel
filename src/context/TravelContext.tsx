@@ -142,16 +142,15 @@ export const TravelProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const toggleWishlist = (id: string, title?: string) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(id);
-      if (exists) {
-        addToast(`Removed from saved favorites`, 'info');
-        return prev.filter((item) => item !== id);
-      } else {
-        addToast(`Added ${title || 'item'} to saved favorites!`, 'success');
-        return [...prev, id];
-      }
-    });
+    // Decide from the current render's state so the toast fires outside the updater
+    // (StrictMode double-invokes updaters, which previously produced duplicate toasts).
+    if (wishlist.includes(id)) {
+      setWishlist((prev) => prev.filter((item) => item !== id));
+      addToast(`Removed from saved favorites`, 'info');
+    } else {
+      setWishlist((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      addToast(`Added ${title || 'item'} to saved favorites!`, 'success');
+    }
   };
 
   const isInWishlist = (id: string) => wishlist.includes(id);
@@ -174,9 +173,9 @@ export const TravelProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       );
 
       if (existingIndex > -1) {
-        const updated = [...prev];
-        updated[existingIndex].quantity += newItem.quantity;
-        return updated;
+        return prev.map((item, i) =>
+          i === existingIndex ? { ...item, quantity: item.quantity + newItem.quantity } : item
+        );
       }
       return [...prev, newItem];
     });
